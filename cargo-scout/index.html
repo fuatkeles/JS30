@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargo Scout - Akıllı Lojistik Yönetimi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="https://framerusercontent.com/images/vVm3ImIbQjb28xqLV10pRyZ6Aas.png" alt="Cargo Scout Logo">
+                <span>Cargo Scout</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="shipments">
+                    <i class="fas fa-box"></i>
+                    <span>Gönderiler</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tracking">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Takip</span>
+                </a>
+                <a href="#" class="nav-item" data-page="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Müşteriler</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Raporlar</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Ahmet Yılmaz</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Takip numarası veya müşteri ara..." id="globalSearch">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="header-btn">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="new-shipment-btn" id="newShipmentBtn">
+                        <i class="fas fa-plus"></i>
+                        Yeni Gönderi
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Hoş geldiniz! İşte bugünkü özet.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalShipments">156</h3>
+                            <p>Toplam Gönderi</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="deliveredCount">98</h3>
+                            <p>Teslim Edildi</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="inTransitCount">42</h3>
+                            <p>Yolda</p>
+                        </div>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 3%
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingCount">16</h3>
+                            <p>Beklemede</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 5%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Recent -->
+                <div class="dashboard-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h2>Haftalık Gönderi Grafiği</h2>
+                            <select class="chart-filter">
+                                <option>Bu Hafta</option>
+                                <option>Geçen Hafta</option>
+                                <option>Bu Ay</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Son Gönderiler</h2>
+                            <a href="#" class="view-all" data-page="shipments">Tümünü Gör</a>
+                        </div>
+                        <div class="recent-shipments" id="recentShipments">
+                            <!-- Dynamically filled -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="card map-card">
+                    <div class="card-header">
+                        <h2>Aktif Gönderiler Haritası</h2>
+                        <div class="map-legend">
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #94b444"></i> Teslim Edildi</span>
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #4d7fbe"></i> Yolda</span>
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #f59e0b"></i> Beklemede</span>
+                        </div>
+                    </div>
+                    <div class="map-container" id="mapContainer">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p>Türkiye Haritası</p>
+                            <div class="map-markers">
+                                <div class="marker" style="top: 30%; left: 70%;" title="İstanbul">
+                                    <i class="fas fa-truck" style="color: #4d7fbe"></i>
+                                </div>
+                                <div class="marker" style="top: 45%; left: 35%;" title="Ankara">
+                                    <i class="fas fa-check-circle" style="color: #94b444"></i>
+                                </div>
+                                <div class="marker" style="top: 60%; left: 25%;" title="İzmir">
+                                    <i class="fas fa-clock" style="color: #f59e0b"></i>
+                                </div>
+                                <div class="marker" style="top: 70%; left: 60%;" title="Antalya">
+                                    <i class="fas fa-truck" style="color: #4d7fbe"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipments Page -->
+            <div class="page" id="shipments">
+                <div class="page-header">
+                    <h1>Gönderiler</h1>
+                    <p>Tüm gönderileri görüntüle ve yönet</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <select id="statusFilter">
+                            <option value="">Tüm Durumlar</option>
+                            <option value="pending">Beklemede</option>
+                            <option value="in-transit">Yolda</option>
+                            <option value="delivered">Teslim Edildi</option>
+                            <option value="cancelled">İptal</option>
+                        </select>
+                        <select id="dateFilter">
+                            <option value="">Tüm Tarihler</option>
+                            <option value="today">Bugün</option>
+                            <option value="week">Bu Hafta</option>
+                            <option value="month">Bu Ay</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn-outline" id="exportBtn">
+                            <i class="fas fa-download"></i> Dışa Aktar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shipments Table -->
+                <div class="card table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll"></th>
+                                <th>Takip No</th>
+                                <th>Müşteri</th>
+                                <th>Çıkış</th>
+                                <th>Varış</th>
+                                <th>Durum</th>
+                                <th>Tarih</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipmentsTableBody">
+                            <!-- Dynamically filled -->
+                        </tbody>
+                    </table>
+                    <div class="table-footer">
+                        <span class="showing-info">Toplam <span id="totalItems">0</span> kayıt</span>
+                        <div class="pagination" id="pagination">
+                            <!-- Dynamically filled -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tracking Page -->
+            <div class="page" id="tracking">
+                <div class="page-header">
+                    <h1>Gönderi Takip</h1>
+                    <p>Takip numarası ile gönderinizi sorgulayın</p>
+                </div>
+
+                <div class="tracking-search-box">
+                    <div class="tracking-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="trackingInput" placeholder="Takip numarasını girin (örn: CS-2024-001)">
+                        <button class="track-btn" id="trackBtn">Sorgula</button>
+                    </div>
+                </div>
+
+                <div class="tracking-result" id="trackingResult" style="display: none;">
+                    <div class="tracking-header">
+                        <div class="tracking-info">
+                            <h2 id="trackingNumber">CS-2024-001</h2>
+                            <span class="tracking-status" id="trackingStatus">Yolda</span>
+                        </div>
+                        <div class="tracking-eta">
+                            <span>Tahmini Teslimat</span>
+                            <strong id="trackingEta">28 Kasım 2024</strong>
+                        </div>
+                    </div>
+
+                    <div class="tracking-details-grid">
+                        <div class="tracking-card">
+                            <h3><i class="fas fa-user"></i> Gönderici</h3>
+                            <p id="senderInfo">ABC Şirketi<br>İstanbul, Türkiye</p>
+                        </div>
+                        <div class="tracking-card">
+                            <h3><i class="fas fa-map-marker-alt"></i> Alıcı</h3>
+                            <p id="receiverInfo">XYZ Ltd.<br>Ankara, Türkiye</p>
+                        </div>
+                        <div class="tracking-card">
+                            <h3><i class="fas fa-box"></i> Paket Bilgisi</h3>
+                            <p id="packageInfo">2.5 kg<br>30x20x15 cm</p>
+                        </div>
+                    </div>
+
+                    <div class="tracking-timeline">
+                        <h3>Gönderi Geçmişi</h3>
+                        <div class="timeline" id="trackingTimeline">
+                            <!-- Dynamically filled -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Page -->
+            <div class="page" id="customers">
+                <div class="page-header">
+                    <h1>Müşteriler</h1>
+                    <p>Müşteri veritabanını yönet</p>
+                </div>
+
+                <div class="customers-grid" id="customersGrid">
+                    <!-- Dynamically filled -->
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div class="page" id="reports">
+                <div class="page-header">
+                    <h1>Raporlar</h1>
+                    <p>Detaylı analiz ve raporlar</p>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Aylık Performans</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Durum Dağılımı</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Özet İstatistikler</h2>
+                    </div>
+                    <div class="report-stats">
+                        <div class="report-stat">
+                            <i class="fas fa-percentage"></i>
+                            <div>
+                                <h4>96.5%</h4>
+                                <p>Zamanında Teslimat</p>
+                            </div>
+                        </div>
+                        <div class="report-stat">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h4>4.8/5</h4>
+                                <p>Müşteri Memnuniyeti</p>
+                            </div>
+                        </div>
+                        <div class="report-stat">
+                            <i class="fas fa-route"></i>
+                            <div>
+                                <h4>2.3 gün</h4>
+                                <p>Ortalama Teslimat Süresi</p>
+                            </div>
+                        </div>
+                        <div class="report-stat">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <h4>1.2%</h4>
+                                <p>İade Oranı</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings">
+                <div class="page-header">
+                    <h1>Ayarlar</h1>
+                    <p>Uygulama ayarlarını düzenle</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Profil Bilgileri</h2>
+                        </div>
+                        <form class="settings-form" id="profileForm">
+                            <div class="form-group">
+                                <label>Ad Soyad</label>
+                                <input type="text" value="Ahmet Yılmaz">
+                            </div>
+                            <div class="form-group">
+                                <label>E-posta</label>
+                                <input type="email" value="ahmet@cargoscout.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <input type="tel" value="+90 532 123 4567">
+                            </div>
+                            <button type="submit" class="btn-primary">Kaydet</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Bildirim Ayarları</h2>
+                        </div>
+                        <div class="settings-options">
+                            <div class="setting-item">
+                                <div>
+                                    <h4>E-posta Bildirimleri</h4>
+                                    <p>Yeni gönderi ve güncellemeler için</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <h4>SMS Bildirimleri</h4>
+                                    <p>Önemli durumlar için SMS al</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Anlık Bildirimler</h4>
+                                    <p>Tarayıcı bildirimleri</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Shipment Modal -->
+    <div class="modal" id="newShipmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Yeni Gönderi Oluştur</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="newShipmentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gönderici Adı *</label>
+                        <input type="text" name="senderName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gönderici Telefon *</label>
+                        <input type="tel" name="senderPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Çıkış Adresi *</label>
+                    <textarea name="originAddress" rows="2" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Alıcı Adı *</label>
+                        <input type="text" name="receiverName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alıcı Telefon *</label>
+                        <input type="tel" name="receiverPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Varış Adresi *</label>
+                    <textarea name="destinationAddress" rows="2" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ağırlık (kg)</label>
+                        <input type="number" name="weight" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Boyutlar (cm)</label>
+                        <input type="text" name="dimensions" placeholder="UxGxY">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notlar</label>
+                    <textarea name="notes" rows="2"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" id="cancelModal">İptal</button>
+                    <button type="submit" class="btn-primary">Gönderi Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">İşlem başarılı!</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
